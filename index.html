@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Complaint Portal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: #f4f7fc;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #0d47a1;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    nav {
+      background: #08306b;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: transparent;
+      color: #d0e2ff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    nav button:hover, nav button.active {
+      background: #ffffff;
+      color: #0d47a1;
+    }
+    .container {
+      width: 90%;
+      max-width: 920px;
+      margin: 30px auto;
+      flex: 1;
+    }
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 25px;
+    }
+    h2 {
+      color: #0d47a1;
+      margin-bottom: 15px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    @media (max-width: 650px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+    textarea {
+      resize: vertical;
+    }
+    /* Anti-fraud box */
+    .verification-box {
+      background: #eef3fb;
+      border: 1px solid #c5d9f6;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 18px;
+    }
+    .verification-box h3 {
+      font-size: 15px;
+      color: #0d47a1;
+      margin-bottom: 10px;
+    }
+    .captcha-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 5px;
+    }
+    .captcha-badge {
+      background: #0d47a1;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: normal;
+      font-size: 13px;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+    .checkbox-label input {
+      width: auto;
+      margin-top: 2px;
+    }
+    button.primary-btn {
+      background: #0d47a1;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-top: 18px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    button.primary-btn:hover {
+      background: #08306b;
+    }
+    button.secondary-btn {
+      background: #607d8b;
+      color: white;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    /* Progress Timeline */
+    .success-banner {
+      background: #e8f5e9;
+      border-left: 5px solid #4caf50;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      margin: 25px 0;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 10%;
+      right: 10%;
+      height: 4px;
+      background: #d0d7de;
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+    }
+    .step-circle {
+      width: 36px;
+      height: 36px;
+      background: #d0d7de;
+      color: #555;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      font-weight: bold;
+    }
+    .step.completed .step-circle {
+      background: #4caf50;
+      color: white;
+    }
+    .step.current .step-circle {
+      background: #0d47a1;
+      color: white;
+      box-shadow: 0 0 0 4px rgba(13, 71, 161, 0.2);
+    }
+    .step p {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    /* Track search bar */
+    .search-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .search-row input {
+      margin-top: 0;
+    }
+    .search-row button {
+      margin-top: 0;
+      width: auto;
+      white-space: nowrap;
+    }
+    /* Stats & Admin Dashboard */
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+    .stat-box {
+      flex: 1;
+      min-width: 120px;
+      background: #eef3fb;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-box h3 {
+      font-size: 22px;
+      color: #0d47a1;
+    }
+    .stat-box p {
+      font-size: 12px;
+      color: #555;
+      margin-top: 4px;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-bar select {
+      width: auto;
+      margin-top: 0;
+      padding: 8px 12px;
+    }
+    .complaint {
+      border-left: 5px solid #0d47a1;
+      padding: 15px;
+      background: #fafafa;
+      margin-top: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .complaint.pending { border-left-color: #ff9800; }
+    .complaint.overview { border-left-color: #2196f3; }
+    .complaint.done { border-left-color: #4caf50; }
+    .complaint.flagged { border-left-color: #e53935; background: #fff5f5; }
+    .complaint-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .id {
+      color: #0d47a1;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .complaint p {
+      margin: 4px 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .badge {
+      color: white;
+      padding: 4px 11px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .badge.pending { background: #ff9800; }
+    .badge.overview { background: #2196f3; }
+    .badge.done { background: #4caf50; }
+    .badge.flagged { background: #e53935; }
+    .badge.verified { background: #2e7d32; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e0e0e0;
+      flex-wrap: wrap;
+    }
+    .actions select, .actions input {
+      width: auto;
+      margin-top: 0;
+      padding: 6px 10px;
+    }
+    .actions input.note-input {
+      flex: 1;
+      min-width: 180px;
+    }
+    .delete-btn {
+      background: #e53935;
+      color: white;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .delete-btn:hover {
+      background: #b71c1c;
+    }
+    .empty-msg {
+      text-align: center;
+      color: #777;
+      padding: 20px;
+      font-style: italic;
+    }
+    .error-text {
+      color: #c62828;
+      font-size: 13px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+
+  <header>
+    <h1>Citizen Complaint Portal</h1>
+    <p>Promoting Transparency, Justice & Accountability</p>
+  </header>
+
+
+  <nav>
+    <button type="button" id="navSubmit" class="active" onclick="showPage('submitPage')">Submit Complaint</button>
+    <button type="button" id="navTrack" onclick="showPage('trackPage')">Track Progress</button>
+    <button type="button" id="navAdmin" onclick="showPage('adminPage')">Admin Portal</button>
+  </nav>
+
+
+  <div class="container">
+
+
+    <!-- PAGE 1: SUBMIT COMPLAINT -->
+    <div id="submitPage" class="page active">
+      <div class="card">
+        <h2>Submit a Verified Complaint</h2>
+        <form id="complaintForm">
+          <div class="grid-2">
+            <div>
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="Enter full legal name" required>
+            </div>
+            <div>
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="Enter email address" required>
+            </div>
+          </div>
+
+
+          <div class="grid-2">
+            <div>
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="e.g., 98XXXXXXXX" required>
+            </div>
+            <div>
+              <label for="idNumber">Citizenship / National ID No. (Anti-Fraud)</label>
+              <input type="text" id="idNumber" placeholder="Enter ID number" required>
+            </div>
+          </div>
+
+
+          <div class="grid-2">
+            <div>
+              <label for="category">Category</label>
+              <select id="category">
+                <option>Corruption</option>
+                <option>Public Service</option>
+                <option>Discrimination</option>
+                <option>Violence</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="location">Incident Location</label>
+              <input type="text" id="location" placeholder="City, Ward, or Office name" required>
+            </div>
+          </div>
+
+
+          <label for="details">Complaint Details</label>
+          <textarea id="details" rows="4" placeholder="Describe what happened, when it happened, and who was involved..." required></textarea>
+
+
+          <!-- Anti-Fraud Verification Section -->
+          <div class="verification-box">
+            <h3>Anti-Fraud Verification</h3>
+            <label for="captchaInput" style="margin-top:0;">Solve this security check to prove you are human:</label>
+            <div class="captcha-row">
+              <span class="captcha-badge" id="captchaQuestion"></span>
+              <input type="number" id="captchaInput" placeholder="Answer" required style="margin-top:0; max-width: 140px;">
+              <button type="button" class="secondary-btn" onclick="generateCaptcha()">Refresh</button>
+            </div>
+
+
+            <label class="checkbox-label">
+              <input type="checkbox" id="truthDeclaration" required>
+              <span>I solemnly declare that the information provided above is true and accurate to the best of my knowledge. I understand that submitting false or fraudulent reports is subject to verification and rejection.</span>
+            </label>
+          </div>
+
+
+          <p id="formError" class="error-text"></p>
+          <button type="submit" class="primary-btn">Submit Verified Complaint</button>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- PAGE 2: PROGRESS TRACKING PAGE -->
+    <div id="trackPage" class="page">
+      <div class="card">
+        <h2>Complaint Progress Tracker</h2>
+        <div class="search-row">
+          <input type="text" id="trackInput" placeholder="Enter your Complaint ID (e.g., CMP-123456)">
+          <button type="button" class="primary-btn" onclick="trackByInput()">Check Status</button>
+        </div>
+
+
+        <div id="progressDisplay">
+          <p class="empty-msg">Submit a complaint or enter a Complaint ID above to view its live progress.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- PAGE 3: ADMIN PORTAL -->
+    <div id="adminPage" class="page">
+      <!-- Admin Login View -->
+      <div id="adminLoginCard" class="card" style="max-width: 420px; margin: 0 auto;">
+        <h2>Admin Login</h2>
+        <p style="font-size:13px; color:#555; margin-bottom:10px;">Authorized personnel only. Review reports, verify authenticity, and update progress.</p>
+        <form id="adminLoginForm">
+          <label for="adminUser">Username</label>
+          <input type="text" id="adminUser" placeholder="admin" required>
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" placeholder="admin123" required>
+          <p id="loginError" class="error-text"></p>
+          <button type="submit" class="primary-btn">Login to Dashboard</button>
+        </form>
+        <p style="font-size:12px; color:#777; margin-top:12px; text-align:center;">Demo credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+      </div>
+
+
+      <!-- Admin Dashboard View -->
+      <div id="adminDashboard" class="card" style="display:none;">
+        <div class="complaint-header">
+          <h2 style="margin-bottom:0;">Admin Investigation Dashboard</h2>
+          <button type="button" class="secondary-btn" onclick="adminLogout()">Logout</button>
+        </div>
+
+
+        <div class="stats" style="margin-top:15px;">
+          <div class="stat-box">
+            <h3 id="countTotal">0</h3>
+            <p>Total Reports</p>
+          </div>
+          <div class="stat-box">
+            <h3 id="countPending" style="color:#ff9800;">0</h3>
+            <p>Pending Review</p>
+          </div>
+          <div class="stat-box">
+            <h3 id="countOverview" style="color:#2196f3;">0</h3>
+            <p>In Overview</p>
+          </div>
+          <div class="stat-box">
+            <h3 id="countDone" style="color:#4caf50;">0</h3>
+            <p>Already Done</p>
+          </div>
+          <div class="stat-box">
+            <h3 id="countFlagged" style="color:#e53935;">0</h3>
+            <p>Flagged Fraud</p>
+          </div>
+        </div>
+
+
+        <div class="filter-bar">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <label for="statusFilter" style="margin-top:0;">Filter by status:</label>
+            <select id="statusFilter">
+              <option value="all">All Complaints</option>
+              <option value="pending">Pending Review</option>
+              <option value="overview">In Overview</option>
+              <option value="done">Already Done</option>
+              <option value="flagged">Flagged / Suspected Fraud</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div id="complaintList"></div>
+      </div>
+    </div>
+
+
+  </div>
+
+
+  <footer>
+    SDG 16 – Peace, Justice and Strong Institutions
+  </footer>
+
+
+  <script>
+    const form = document.getElementById("complaintForm");
+    const complaintList = document.getElementById("complaintList");
+    const statusFilter = document.getElementById("statusFilter");
+    const progressDisplay = document.getElementById("progressDisplay");
+
+
+    let complaints = JSON.parse(localStorage.getItem("citizenComplaints")) || [];
+    let isAdminLoggedIn = false;
+    let captchaAnswer = 0;
+
+
+    const statusLabels = {
+      pending: "Pending Review",
+      overview: "In Overview / Investigating",
+      done: "Resolved / Done",
+      flagged: "Flagged (Suspected Fraud)"
+    };
+
+
+    // --- Navigation ---
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+
+
+      document.getElementById(pageId).classList.add("active");
+      if (pageId === "submitPage") document.getElementById("navSubmit").classList.add("active");
+      if (pageId === "trackPage") document.getElementById("navTrack").classList.add("active");
+      if (pageId === "adminPage") {
+        document.getElementById("navAdmin").classList.add("active");
+        if (isAdminLoggedIn) renderComplaints();
+      }
+    }
+
+
+    // --- Anti-Fraud Math Captcha ---
+    function generateCaptcha() {
+      const a = Math.floor(Math.random() * 10) + 1;
+      const b = Math.floor(Math.random() * 10) + 1;
+      captchaAnswer = a + b;
+      document.getElementById("captchaQuestion").textContent = ${a} + ${b} = ?;
+      document.getElementById("captchaInput").value = "";
+    }
+
+
+    function generateID() {
+      return "CMP-" + Math.floor(100000 + Math.random() * 900000);
+    }
+
+
+    function saveComplaints() {
+      localStorage.setItem("citizenComplaints", JSON.stringify(complaints));
+    }
+
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag]));
+    }
+
+
+    // --- Page 1: Submit Complaint ---
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const errorEl = document.getElementById("formError");
+      errorEl.textContent = "";
+
+
+      const userCaptcha = parseInt(document.getElementById("captchaInput").value, 10);
+      if (userCaptcha !== captchaAnswer) {
+        errorEl.textContent = "Incorrect security check answer. Please try again.";
+        generateCaptcha();
+        return;
+      }
+
+
+      const idNumber = document.getElementById("idNumber").value.trim();
+      const details = document.getElementById("details").value.trim();
+
+
+      if (details.length < 15) {
+        errorEl.textContent = "Please provide at least 15 characters describing the issue.";
+        return;
+      }
+
+
+      // Duplicate check (same ID number and exact same details)
+      const isDuplicate = complaints.some(c =>
+        c.idNumber.toLowerCase() === idNumber.toLowerCase() &&
+        c.details.toLowerCase() === details.toLowerCase()
+      );
+      if (isDuplicate) {
+        errorEl.textContent = "Duplicate submission detected: You have already submitted this exact complaint.";
+        return;
+      }
+
+
+      const newComplaint = {
+        id: generateID(),
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        idNumber: idNumber,
+        category: document.getElementById("category").value,
+        location: document.getElementById("location").value.trim(),
+        details: details,
+        date: new Date().toLocaleString(),
+        status: "pending",
+        adminNote: "Your complaint has been received and is awaiting admin verification.",
+        verified: false
+      };
+
+
+      complaints.unshift(newComplaint);
+      saveComplaints();
+      form.reset();
+      generateCaptcha();
+
+
+      // Open the progress tracking page automatically
+      document.getElementById("trackInput").value = newComplaint.id;
+      renderProgressPage(newComplaint, true);
+      showPage("trackPage");
+    });
+
+
+    // --- Page 2: Progress Tracking ---
+    function trackByInput() {
+      const id = document.getElementById("trackInput").value.trim().toUpperCase();
+      const found = complaints.find(c => c.id.toUpperCase() === id);
+      if (!found) {
+        progressDisplay.innerHTML = <p class="error-text" style="text-align:center;">No complaint found with ID "${escapeHTML(id)}".</p>;
+        return;
+      }
+      renderProgressPage(found, false);
+    }
+
+
+    function renderProgressPage(item, justSubmitted) {
+      const isFlagged = item.status === "flagged";
+      const step1 = isFlagged ? "" : "completed";
+      const step2 = item.status === "overview" ? "current" : (item.status === "done" ? "completed" : "");
+      const step3 = item.status === "done" ? "completed" : "";
+
+
+      const banner = justSubmitted
+        ? `<div class="success-banner">
+             <strong>Complaint Submitted Successfully!</strong> Save your Tracking ID: <strong>${escapeHTML(item.id)}</strong>
+           </div>`
+        : "";
+
+
+      const timelineHTML = isFlagged
+        ? `<div class="complaint flagged" style="margin-bottom:20px;">
+             <p><strong>Notice:</strong> This report has been flagged by the administrator as potentially fraudulent or lacking valid details.</p>
+           </div>`
+        : `<div class="timeline">
+             <div class="step ${step1}">
+               <div class="step-circle">1</div>
+               <p>Pending Review</p>
+             </div>
+             <div class="step ${step2}">
+               <div class="step-circle">2</div>
+               <p>In Overview</p>
+             </div>
+             <div class="step ${step3}">
+               <div class="step-circle">3</div>
+               <p>Resolved / Done</p>
+             </div>
+           </div>`;
+
+
+      progressDisplay.innerHTML = `
+        ${banner}
+        ${timelineHTML}
+        <div class="complaint ${item.status}">
+          <div class="complaint-header">
+            <span class="id">${escapeHTML(item.id)}</span>
+            <div>
+              ${item.verified ? '<span class="badge verified">ID Verified</span>' : ''}
+              <span class="badge ${item.status}">${statusLabels[item.status]}</span>
+            </div>
+          </div>
+          <p><strong>Category:</strong> ${escapeHTML(item.category)} | <strong>Location:</strong> ${escapeHTML(item.location)}</p>
+          <p><strong>Submitted On:</strong> ${escapeHTML(item.date)}</p>
+          <p><strong>Your Report:</strong> ${escapeHTML(item.details)}</p>
+          <p style="margin-top:10px; padding-top:8px; border-top:1px solid #ddd;">
+            <strong>Admin Update:</strong> ${escapeHTML(item.adminNote || "No updates yet.")}
+          </p>
+        </div>
+      `;
+    }
+
+
+    // --- Page 3: Admin Login & Dashboard ---
+    document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const user = document.getElementById("adminUser").value.trim();
+      const pass = document.getElementById("adminPass").value;
+
+
+      if (user === "admin" && pass === "admin123") {
+        isAdminLoggedIn = true;
+        document.getElementById("adminLoginCard").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "block";
+        document.getElementById("loginError").textContent = "";
+        renderComplaints();
+      } else {
+        document.getElementById("loginError").textContent = "Invalid username or password.";
+      }
+    });
+
+
+    function adminLogout() {
+      isAdminLoggedIn = false;
+      document.getElementById("adminDashboard").style.display = "none";
+      document.getElementById("adminLoginCard").style.display = "block";
+      document.getElementById("adminLoginForm").reset();
+    }
+
+
+    function updateStats() {
+      document.getElementById("countTotal").textContent = complaints.length;
+      document.getElementById("countPending").textContent = complaints.filter(c => c.status === "pending").length;
+      document.getElementById("countOverview").textContent = complaints.filter(c => c.status === "overview").length;
+      document.getElementById("countDone").textContent = complaints.filter(c => c.status === "done").length;
+      document.getElementById("countFlagged").textContent = complaints.filter(c => c.status === "flagged").length;
+    }
+
+
+    function renderComplaints() {
+      const filterValue = statusFilter.value;
+      const filtered = filterValue === "all"
+        ? complaints
+        : complaints.filter(c => c.status === filterValue);
+
+
+      updateStats();
+
+
+      if (filtered.length === 0) {
+        complaintList.innerHTML = <p class="empty-msg">No complaints found for this view.</p>;
+        return;
+      }
+
+
+      complaintList.innerHTML = filtered.map(item => `
+        <div class="complaint ${item.status}">
+          <div class="complaint-header">
+            <span class="id">${escapeHTML(item.id)}</span>
+            <div>
+              ${item.verified ? '<span class="badge verified">ID Verified</span>' : ''}
+              <span class="badge ${item.status}">${statusLabels[item.status]}</span>
+            </div>
+          </div>
+          <p><strong>Name:</strong> ${escapeHTML(item.name)} | <strong>ID No.:</strong> ${escapeHTML(item.idNumber)}</p>
+          <p><strong>Phone:</strong> ${escapeHTML(item.phone)} | <strong>Email:</strong> ${escapeHTML(item.email)}</p>
+          <p><strong>Category:</strong> ${escapeHTML(item.category)} | <strong>Location:</strong> ${escapeHTML(item.location)}</p>
+          <p><strong>Date:</strong> ${escapeHTML(item.date)}</p>
+          <p><strong>Description:</strong> ${escapeHTML(item.details)}</p>
+
+
+          <div class="actions">
+            <select onchange="changeStatus('${item.id}', this.value)">
+              <option value="pending" ${item.status === "pending" ? "selected" : ""}>Pending Review</option>
+              <option value="overview" ${item.status === "overview" ? "selected" : ""}>In Overview</option>
+              <option value="done" ${item.status === "done" ? "selected" : ""}>Already Done</option>
+              <option value="flagged" ${item.status === "flagged" ? "selected" : ""}>Flag as Fraud</option>
+            </select>
+            <input type="text" class="note-input" id="note-${item.id}" value="${escapeHTML(item.adminNote || '')}" placeholder="Write status update for citizen...">
+            <button type="button" class="secondary-btn" onclick="saveNote('${item.id}')">Save Note</button>
+            <button type="button" class="secondary-btn" style="background:${item.verified ? '#2e7d32' : '#546e7a'};" onclick="toggleVerify('${item.id}')">
+              ${item.verified ? 'Verified ✓' : 'Verify ID'}
+            </button>
+            <button type="button" class="delete-btn" onclick="deleteComplaint('${item.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+
+    function changeStatus(id, newStatus) {
+      const target = complaints.find(c => c.id === id);
+      if (target) {
+        target.status = newStatus;
+        saveComplaints();
+        renderComplaints();
+      }
+    }
+
+
+    function saveNote(id) {
+      const target = complaints.find(c => c.id === id);
+      const noteInput = document.getElementById("note-" + id);
+      if (target && noteInput) {
+        target.adminNote = noteInput.value.trim();
+        saveComplaints();
+        alert("Update note saved! The citizen can now see this on their Progress Tracker.");
+      }
+    }
+
+
+    function toggleVerify(id) {
+      const target = complaints.find(c => c.id === id);
+      if (target) {
+        target.verified = !target.verified;
+        saveComplaints();
+        renderComplaints();
+      }
+    }
+
+
+    function deleteComplaint(id) {
+      if (confirm("Are you sure you want to delete complaint " + id + "?")) {
+        complaints = complaints.filter(c => c.id !== id);
+        saveComplaints();
+        renderComplaints();
+      }
+    }
+
+
+    statusFilter.addEventListener("change", renderComplaints);
+
+
+    // Initialize
+    generateCaptcha();
+  </script>
+
+
+</body>
+</html>
