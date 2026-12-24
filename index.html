@@ -11,6 +11,9 @@
       box-sizing: border-box;
       font-family: 'Segoe UI', sans-serif;
     }
+    html {
+      scroll-behavior: smooth;
+    }
     body {
       background: #f4f7fc;
       color: #222;
@@ -25,56 +28,51 @@
       padding: 20px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
-    nav {
+    .quick-bar {
       background: #08306b;
       display: flex;
       justify-content: center;
       gap: 10px;
       padding: 10px;
       flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    nav button {
-      background: transparent;
-      color: #d0e2ff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 8px 16px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 14px;
+    .quick-bar a {
+      color: #e3f2fd;
+      text-decoration: none;
+      font-size: 13px;
       font-weight: 600;
-      transition: 0.2s;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
-    nav button:hover, nav button.active {
-      background: #ffffff;
+    .quick-bar a:hover {
+      background: white;
       color: #0d47a1;
     }
     .container {
-      width: 90%;
-      max-width: 920px;
-      margin: 30px auto;
+      width: 92%;
+      max-width: 940px;
+      margin: 28px auto;
       flex: 1;
-    }
-    .page {
-      display: none;
-    }
-    .page.active {
-      display: block;
     }
     .card {
       background: white;
-      padding: 25px;
+      padding: 24px;
       border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-      margin-bottom: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      margin-bottom: 24px;
     }
     h2 {
       color: #0d47a1;
-      margin-bottom: 15px;
+      margin-bottom: 14px;
     }
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 15px;
+      gap: 14px;
     }
     @media (max-width: 650px) {
       .grid-2 {
@@ -103,12 +101,12 @@
       border: 1px solid #c5d9f6;
       padding: 15px;
       border-radius: 8px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
     .verification-box h3 {
       font-size: 15px;
       color: #0d47a1;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .captcha-row {
       display: flex;
@@ -146,7 +144,7 @@
       border: none;
       padding: 12px 20px;
       border-radius: 8px;
-      margin-top: 18px;
+      margin-top: 16px;
       cursor: pointer;
       width: 100%;
       font-size: 16px;
@@ -159,31 +157,48 @@
       background: #607d8b;
       color: white;
       border: none;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .search-row input {
+      flex: 1;
+      min-width: 220px;
+      margin-top: 0;
+    }
+    .search-row button {
+      margin-top: 0;
+      width: auto;
+      white-space: nowrap;
     }
     .success-banner {
       background: #e8f5e9;
       border-left: 5px solid #4caf50;
-      padding: 15px;
+      padding: 14px;
       border-radius: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
     .timeline {
       display: flex;
       justify-content: space-between;
-      margin: 25px 0;
+      margin: 20px 0;
       position: relative;
     }
     .timeline::before {
       content: '';
       position: absolute;
-      top: 16px;
-      left: 10%;
-      right: 10%;
+      top: 17px;
+      left: 12%;
+      right: 12%;
       height: 4px;
       background: #d0d7de;
       z-index: 0;
@@ -219,25 +234,11 @@
       font-size: 13px;
       font-weight: 600;
     }
-    .search-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 15px;
-      align-items: center;
-    }
-    .search-row input {
-      margin-top: 0;
-    }
-    .search-row button {
-      margin-top: 0;
-      width: auto;
-      white-space: nowrap;
-    }
     .stats {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 15px;
+      margin: 14px 0;
     }
     .stat-box {
       flex: 1;
@@ -259,7 +260,7 @@
     .filter-bar {
       display: flex;
       gap: 10px;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
@@ -273,7 +274,7 @@
       border-left: 5px solid #0d47a1;
       padding: 15px;
       background: #fafafa;
-      margin-top: 15px;
+      margin-top: 14px;
       border-radius: 8px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
@@ -352,7 +353,7 @@
     .empty-msg {
       text-align: center;
       color: #777;
-      padding: 20px;
+      padding: 18px;
       font-style: italic;
     }
     .error-text {
@@ -384,136 +385,131 @@
   </header>
 
 
-  <nav id="mainNav">
-    <button type="button" id="navSubmit" class="active" data-page="submitPage">Submit Complaint</button>
-    <button type="button" id="navTrack" data-page="trackPage">Track Progress</button>
-    <button type="button" id="navAdmin" data-page="adminPage">Admin Portal</button>
-  </nav>
+  <div class="quick-bar">
+    <a href="#submitSection">1. Submit Complaint</a>
+    <a href="#trackerSection">2. Live Progress Tracker</a>
+    <a href="#adminSection">3. Admin Fraud Check</a>
+  </div>
 
 
   <div class="container">
 
 
-    <!-- PAGE 1: SUBMIT COMPLAINT -->
-    <section id="submitPage" class="page active">
-      <div class="card">
-        <h2>Submit a Verified Complaint</h2>
-        <form id="complaintForm">
-          <div class="grid-2">
-            <div>
-              <label for="name">Full Name</label>
-              <input type="text" id="name" placeholder="Enter full legal name" required>
-            </div>
-            <div>
-              <label for="email">Email Address</label>
-              <input type="email" id="email" placeholder="Enter email address" required>
-            </div>
+    <!-- 1. SUBMIT COMPLAINT -->
+    <section id="submitSection" class="card">
+      <h2>Submit a Verified Complaint</h2>
+      <form id="complaintForm">
+        <div class="grid-2">
+          <div>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter full legal name" required>
+          </div>
+          <div>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter email address" required>
+          </div>
+        </div>
+
+
+        <div class="grid-2">
+          <div>
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="e.g., 98XXXXXXXX" required>
+          </div>
+          <div>
+            <label for="idNumber">Citizenship / National ID No. (Anti-Fraud)</label>
+            <input type="text" id="idNumber" placeholder="Enter ID number" required>
+          </div>
+        </div>
+
+
+        <div class="grid-2">
+          <div>
+            <label for="category">Category</label>
+            <select id="category">
+              <option>Corruption</option>
+              <option>Public Service</option>
+              <option>Discrimination</option>
+              <option>Violence</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="location">Incident Location</label>
+            <input type="text" id="location" placeholder="City, Ward, or Office name" required>
+          </div>
+        </div>
+
+
+        <label for="details">Complaint Details</label>
+        <textarea id="details" rows="4" placeholder="Describe what happened, when it happened, and who was involved..." required></textarea>
+
+
+        <div class="verification-box">
+          <h3>Anti-Fraud Verification</h3>
+          <label for="captchaInput" style="margin-top:0;">Solve this security check:</label>
+          <div class="captcha-row">
+            <span class="captcha-badge" id="captchaQuestion"></span>
+            <input type="number" id="captchaInput" placeholder="Answer" required style="margin-top:0; max-width: 140px;">
+            <button type="button" class="secondary-btn" id="refreshCaptchaBtn">Refresh</button>
           </div>
 
 
-          <div class="grid-2">
-            <div>
-              <label for="phone">Phone Number</label>
-              <input type="tel" id="phone" placeholder="e.g., 98XXXXXXXX" required>
-            </div>
-            <div>
-              <label for="idNumber">Citizenship / National ID No. (Anti-Fraud)</label>
-              <input type="text" id="idNumber" placeholder="Enter ID number" required>
-            </div>
-          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="truthDeclaration" required>
+            <span>I declare that this complaint is truthful and understand fraudulent reports may be flagged or rejected.</span>
+          </label>
+        </div>
 
 
-          <div class="grid-2">
-            <div>
-              <label for="category">Category</label>
-              <select id="category">
-                <option>Corruption</option>
-                <option>Public Service</option>
-                <option>Discrimination</option>
-                <option>Violence</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div>
-              <label for="location">Incident Location</label>
-              <input type="text" id="location" placeholder="City, Ward, or Office name" required>
-            </div>
-          </div>
+        <p id="formError" class="error-text"></p>
+        <button type="submit" class="primary-btn">Submit &amp; Track Progress Below</button>
+      </form>
+    </section>
 
 
-          <label for="details">Complaint Details</label>
-          <textarea id="details" rows="4" placeholder="Describe what happened, when it happened, and who was involved..." required></textarea>
-
-
-          <div class="verification-box">
-            <h3>Anti-Fraud Verification</h3>
-            <label for="captchaInput" style="margin-top:0;">Solve this security check to prove you are human:</label>
-            <div class="captcha-row">
-              <span class="captcha-badge" id="captchaQuestion"></span>
-              <input type="number" id="captchaInput" placeholder="Answer" required style="margin-top:0; max-width: 140px;">
-              <button type="button" class="secondary-btn" id="refreshCaptchaBtn">Refresh</button>
-            </div>
-
-
-            <label class="checkbox-label">
-              <input type="checkbox" id="truthDeclaration" required>
-              <span>I solemnly declare that the information provided above is true and accurate to the best of my knowledge. I understand that submitting false or fraudulent reports is subject to verification and rejection.</span>
-            </label>
-          </div>
-
-
-          <p id="formError" class="error-text"></p>
-          <button type="submit" class="primary-btn">Submit Verified Complaint</button>
-        </form>
+    <!-- 2. LIVE PROGRESS TRACKER (SAME PAGE) -->
+    <section id="trackerSection" class="card">
+      <h2>Live Complaint Progress Tracker</h2>
+      <div class="search-row">
+        <input type="text" id="trackInput" placeholder="Enter Complaint ID (e.g., CMP-123456)">
+        <button type="button" class="primary-btn" id="trackBtn">Check Progress</button>
+      </div>
+      <div id="progressDisplay">
+        <p class="empty-msg">Submit a complaint above or enter a Complaint ID to see its live progress here.</p>
       </div>
     </section>
 
 
-    <!-- PAGE 2: PROGRESS TRACKING PAGE -->
-    <section id="trackPage" class="page">
-      <div class="card">
-        <h2>Complaint Progress Tracker</h2>
-        <div class="search-row">
-          <input type="text" id="trackInput" placeholder="Enter your Complaint ID (e.g., CMP-123456)">
-          <button type="button" class="primary-btn" id="trackBtn">Check Status</button>
-        </div>
+    <!-- 3. ADMIN PORTAL & FRAUD REVIEW (SAME PAGE) -->
+    <section id="adminSection" class="card">
+      <h2>Admin Portal &amp; Anti-Fraud Review</h2>
 
 
-        <div id="progressDisplay">
-          <p class="empty-msg">Submit a complaint or enter a Complaint ID above to view its live progress.</p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- PAGE 3: ADMIN PORTAL -->
-    <section id="adminPage" class="page">
-      <div id="adminLoginCard" class="card" style="max-width: 420px; margin: 0 auto;">
-        <h2>Admin Login</h2>
-        <p style="font-size:13px; color:#555; margin-bottom:10px;">Authorized personnel only. Review reports, verify authenticity, and update progress.</p>
+      <div id="adminLoginBox" style="max-width: 440px;">
+        <p style="font-size:13px; color:#555; margin-bottom:8px;">
+          Login to inspect ID numbers, verify authenticity, flag fraud, and update citizen progress.
+        </p>
         <form id="adminLoginForm">
           <label for="adminUser">Username</label>
           <input type="text" id="adminUser" placeholder="admin" required>
           <label for="adminPass">Password</label>
           <input type="password" id="adminPass" placeholder="admin123" required>
           <p id="loginError" class="error-text"></p>
-          <button type="submit" class="primary-btn">Login to Dashboard</button>
+          <button type="submit" class="primary-btn">Unlock Admin Dashboard</button>
         </form>
-        <p style="font-size:12px; color:#777; margin-top:12px; text-align:center;">Demo credentials: <strong>admin</strong> / <strong>admin123</strong></p>
+        <p style="font-size:12px; color:#777; margin-top:10px;">Demo login: <strong>admin</strong> / <strong>admin123</strong></p>
       </div>
 
 
-      <div id="adminDashboard" class="card" style="display:none;">
+      <div id="adminDashboard" style="display:none;">
         <div class="complaint-header">
-          <h2 style="margin-bottom:0;">Admin Investigation Dashboard</h2>
-          <button type="button" class="secondary-btn" id="adminLogoutBtn">Logout</button>
+          <span class="info-text" id="adminFeedback">Admin session active.</span>
+          <button type="button" class="secondary-btn" id="adminLogoutBtn">Lock Admin View</button>
         </div>
 
 
-        <p id="adminFeedback" class="info-text"></p>
-
-
-        <div class="stats" style="margin-top:15px;">
+        <div class="stats">
           <div class="stat-box">
             <h3 id="countTotal">0</h3>
             <p>Total Reports</p>
@@ -539,13 +535,13 @@
 
         <div class="filter-bar">
           <div style="display:flex; gap:10px; align-items:center;">
-            <label for="statusFilter" style="margin-top:0;">Filter by status:</label>
+            <label for="statusFilter" style="margin-top:0;">Filter:</label>
             <select id="statusFilter">
               <option value="all">All Complaints</option>
               <option value="pending">Pending Review</option>
               <option value="overview">In Overview</option>
               <option value="done">Already Done</option>
-              <option value="flagged">Flagged / Suspected Fraud</option>
+              <option value="flagged">Flagged Fraud</option>
             </select>
           </div>
         </div>
@@ -575,16 +571,14 @@
       };
 
 
-      const navButtons = document.querySelectorAll("#mainNav button");
-      const pages = document.querySelectorAll(".page");
       const form = document.getElementById("complaintForm");
-      const complaintList = document.getElementById("complaintList");
-      const statusFilter = document.getElementById("statusFilter");
-      const progressDisplay = document.getElementById("progressDisplay");
       const trackInput = document.getElementById("trackInput");
-      const adminLoginCard = document.getElementById("adminLoginCard");
+      const progressDisplay = document.getElementById("progressDisplay");
+      const adminLoginBox = document.getElementById("adminLoginBox");
       const adminDashboard = document.getElementById("adminDashboard");
       const adminFeedback = document.getElementById("adminFeedback");
+      const statusFilter = document.getElementById("statusFilter");
+      const complaintList = document.getElementById("complaintList");
 
 
       let complaints = loadComplaints();
@@ -607,7 +601,7 @@
             details: c.details || "",
             date: c.date || "",
             status: statusLabels[c.status] ? c.status : "pending",
-            adminNote: c.adminNote || "Awaiting admin review.",
+            adminNote: c.adminNote || "Received and awaiting admin verification.",
             verified: Boolean(c.verified)
           }));
         } catch (err) {
@@ -632,17 +626,6 @@
       }
 
 
-      function showPage(pageId) {
-        pages.forEach(p => p.classList.toggle("active", p.id === pageId));
-        navButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.page === pageId));
-
-
-        if (pageId === "adminPage" && isAdminLoggedIn) {
-          renderComplaints();
-        }
-      }
-
-
       function generateCaptcha() {
         const a = Math.floor(Math.random() * 10) + 1;
         const b = Math.floor(Math.random() * 10) + 1;
@@ -657,7 +640,7 @@
       }
 
 
-      function renderProgressPage(item, justSubmitted) {
+      function renderProgress(item, justSubmitted) {
         const isFlagged = item.status === "flagged";
         const step1 = isFlagged ? "" : "completed";
         const step2 = item.status === "overview" ? "current" : (item.status === "done" ? "completed" : "");
@@ -666,14 +649,14 @@
 
         const banner = justSubmitted
           ? `<div class="success-banner">
-               <strong>Complaint Submitted Successfully!</strong> Save your Tracking ID: <strong>${escapeHTML(item.id)}</strong>
+               <strong>Submitted!</strong> Your Tracking ID is <strong>${escapeHTML(item.id)}</strong>.
              </div>`
           : "";
 
 
-        const timelineHTML = isFlagged
-          ? `<div class="complaint flagged" style="margin-bottom:20px;">
-               <p><strong>Notice:</strong> This report has been flagged by the administrator as potentially fraudulent or lacking valid details.</p>
+        const timeline = isFlagged
+          ? `<div class="complaint flagged" style="margin-bottom:14px;">
+               <p><strong>Flagged:</strong> This report was marked for fraud or missing verification by an admin.</p>
              </div>`
           : `<div class="timeline">
                <div class="step ${step1}">
@@ -693,7 +676,7 @@
 
         progressDisplay.innerHTML = `
           ${banner}
-          ${timelineHTML}
+          ${timeline}
           <div class="complaint ${escapeHTML(item.status)}">
             <div class="complaint-header">
               <span class="id">${escapeHTML(item.id)}</span>
@@ -703,10 +686,10 @@
               </div>
             </div>
             <p><strong>Category:</strong> ${escapeHTML(item.category)} | <strong>Location:</strong> ${escapeHTML(item.location)}</p>
-            <p><strong>Submitted On:</strong> ${escapeHTML(item.date)}</p>
-            <p><strong>Your Report:</strong> ${escapeHTML(item.details)}</p>
-            <p style="margin-top:10px; padding-top:8px; border-top:1px solid #ddd;">
-              <strong>Admin Update:</strong> ${escapeHTML(item.adminNote || "No updates yet.")}
+            <p><strong>Submitted:</strong> ${escapeHTML(item.date)}</p>
+            <p><strong>Details:</strong> ${escapeHTML(item.details)}</p>
+            <p style="margin-top:8px; padding-top:8px; border-top:1px solid #ddd;">
+              <strong>Admin Note:</strong> ${escapeHTML(item.adminNote || "No updates yet.")}
             </p>
           </div>
         `;
@@ -721,10 +704,10 @@
         }
         const found = complaints.find(c => c.id.toUpperCase() === query);
         if (!found) {
-          progressDisplay.innerHTML = <p class="error-text" style="text-align:center;">No complaint found with ID "${escapeHTML(query)}".</p>;
+          progressDisplay.innerHTML = <p class="error-text" style="text-align:center;">No complaint found for "${escapeHTML(query)}".</p>;
           return;
         }
-        renderProgressPage(found, false);
+        renderProgress(found, false);
       }
 
 
@@ -748,7 +731,7 @@
 
 
         if (filtered.length === 0) {
-          complaintList.innerHTML = <p class="empty-msg">No complaints found for this view.</p>;
+          complaintList.innerHTML = <p class="empty-msg">No complaints match this filter.</p>;
           return;
         }
 
@@ -776,7 +759,7 @@
                 <option value="done" ${item.status === "done" ? "selected" : ""}>Already Done</option>
                 <option value="flagged" ${item.status === "flagged" ? "selected" : ""}>Flag as Fraud</option>
               </select>
-              <input type="text" class="note-input" value="${escapeHTML(item.adminNote || "")}" placeholder="Write status update for citizen...">
+              <input type="text" class="note-input" value="${escapeHTML(item.adminNote || "")}" placeholder="Update note for citizen...">
               <button type="button" class="secondary-btn save-note-btn">Save Note</button>
               <button type="button" class="secondary-btn verify-btn ${item.verified ? "is-verified" : ""}">
                 ${item.verified ? "Verified ✓" : "Verify ID"}
@@ -788,17 +771,9 @@
       }
 
 
-      // Navigation clicks
-      navButtons.forEach(btn => {
-        btn.addEventListener("click", () => showPage(btn.dataset.page));
-      });
-
-
-      // Captcha refresh
       document.getElementById("refreshCaptchaBtn").addEventListener("click", generateCaptcha);
 
 
-      // Submit complaint
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         const errorEl = document.getElementById("formError");
@@ -807,7 +782,7 @@
 
         const userCaptcha = parseInt(document.getElementById("captchaInput").value, 10);
         if (userCaptcha !== captchaAnswer) {
-          errorEl.textContent = "Incorrect security check answer. Please try again.";
+          errorEl.textContent = "Incorrect security check answer.";
           generateCaptcha();
           return;
         }
@@ -818,7 +793,7 @@
 
 
         if (details.length < 15) {
-          errorEl.textContent = "Please provide at least 15 characters describing the issue.";
+          errorEl.textContent = "Please write at least 15 characters in the complaint details.";
           return;
         }
 
@@ -828,7 +803,7 @@
           c.details.toLowerCase() === details.toLowerCase()
         );
         if (isDuplicate) {
-          errorEl.textContent = "Duplicate submission detected: You have already submitted this exact complaint.";
+          errorEl.textContent = "Duplicate submission detected for this ID number and complaint.";
           return;
         }
 
@@ -844,7 +819,7 @@
           details,
           date: new Date().toLocaleString(),
           status: "pending",
-          adminNote: "Your complaint has been received and is awaiting admin verification.",
+          adminNote: "Received and awaiting admin verification.",
           verified: false
         };
 
@@ -856,12 +831,12 @@
 
 
         trackInput.value = newComplaint.id;
-        renderProgressPage(newComplaint, true);
-        showPage("trackPage");
+        renderProgress(newComplaint, true);
+        if (isAdminLoggedIn) renderComplaints();
+        document.getElementById("trackerSection").scrollIntoView({ behavior: "smooth" });
       });
 
 
-      // Tracking controls
       document.getElementById("trackBtn").addEventListener("click", trackByInput);
       trackInput.addEventListener("keydown", e => {
         if (e.key === "Enter") {
@@ -871,7 +846,6 @@
       });
 
 
-      // Admin login/logout
       document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
         e.preventDefault();
         const user = document.getElementById("adminUser").value.trim();
@@ -880,10 +854,10 @@
 
         if (user === "admin" && pass === "admin123") {
           isAdminLoggedIn = true;
-          adminLoginCard.style.display = "none";
+          adminLoginBox.style.display = "none";
           adminDashboard.style.display = "block";
           document.getElementById("loginError").textContent = "";
-          adminFeedback.textContent = "";
+          adminFeedback.textContent = "Admin session active.";
           renderComplaints();
         } else {
           document.getElementById("loginError").textContent = "Invalid username or password.";
@@ -894,12 +868,11 @@
       document.getElementById("adminLogoutBtn").addEventListener("click", function () {
         isAdminLoggedIn = false;
         adminDashboard.style.display = "none";
-        adminLoginCard.style.display = "block";
+        adminLoginBox.style.display = "block";
         document.getElementById("adminLoginForm").reset();
       });
 
 
-      // Admin filter & delegated actions
       statusFilter.addEventListener("change", renderComplaints);
 
 
@@ -912,7 +885,10 @@
           target.status = e.target.value;
           saveComplaints();
           renderComplaints();
-          adminFeedback.textContent = Updated status for ${target.id} to "${statusLabels[target.status]}".;
+          if (trackInput.value.trim().toUpperCase() === target.id) {
+            renderProgress(target, false);
+          }
+          adminFeedback.textContent = Updated ${target.id} to "${statusLabels[target.status]}".;
         }
       });
 
@@ -929,26 +905,38 @@
           const noteInput = card.querySelector(".note-input");
           target.adminNote = noteInput ? noteInput.value.trim() : "";
           saveComplaints();
-          adminFeedback.textContent = Saved update note for ${id}.;
+          if (trackInput.value.trim().toUpperCase() === id) {
+            renderProgress(target, false);
+          }
+          adminFeedback.textContent = Saved admin note for ${id}.;
         } else if (e.target.classList.contains("verify-btn")) {
           target.verified = !target.verified;
           saveComplaints();
           renderComplaints();
+          if (trackInput.value.trim().toUpperCase() === id) {
+            renderProgress(target, false);
+          }
           adminFeedback.textContent = ${id} marked as ${target.verified ? "ID Verified" : "Unverified"}.;
         } else if (e.target.classList.contains("delete-btn")) {
-          if (confirm("Are you sure you want to delete complaint " + id + "?")) {
+          if (confirm("Delete complaint " + id + "?")) {
             complaints = complaints.filter(c => c.id !== id);
             saveComplaints();
             renderComplaints();
-            adminFeedback.textContent = Deleted complaint ${id}.;
+            if (trackInput.value.trim().toUpperCase() === id) {
+              progressDisplay.innerHTML = <p class="empty-msg">Complaint ${escapeHTML(id)} was deleted.</p>;
+            }
+            adminFeedback.textContent = Deleted ${id}.;
           }
         }
       });
 
 
-      // Initial setup
       generateCaptcha();
       updateStats();
+      if (complaints.length > 0) {
+        trackInput.value = complaints[0].id;
+        renderProgress(complaints[0], false);
+      }
     })();
   </script>
 
