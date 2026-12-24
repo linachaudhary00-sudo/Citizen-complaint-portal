@@ -54,8 +54,8 @@
     }
     .container {
       width: 92%;
-      max-width: 940px;
-      margin: 28px auto;
+      max-width: 960px;
+      margin: 26px auto;
       flex: 1;
     }
     .card {
@@ -142,26 +142,28 @@
       background: #0d47a1;
       color: white;
       border: none;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 8px;
-      margin-top: 16px;
+      margin-top: 14px;
       cursor: pointer;
-      width: 100%;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
     }
     button.primary-btn:hover {
       background: #08306b;
     }
     button.secondary-btn {
-      background: #607d8b;
+      background: #546e7a;
       color: white;
       border: none;
-      padding: 9px 15px;
+      padding: 8px 14px;
       border-radius: 6px;
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
+    }
+    button.secondary-btn:hover {
+      background: #37474f;
     }
     .search-row {
       display: flex;
@@ -170,9 +172,9 @@
       margin-bottom: 14px;
       flex-wrap: wrap;
     }
-    .search-row input {
+    .search-row input, .search-row select {
       flex: 1;
-      min-width: 220px;
+      min-width: 210px;
       margin-top: 0;
     }
     .search-row button {
@@ -182,10 +184,26 @@
     }
     .success-banner {
       background: #e8f5e9;
-      border-left: 5px solid #4caf50;
-      padding: 14px;
+      border-left: 5px solid #2e7d32;
+      padding: 12px 14px;
       border-radius: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+    .decline-banner {
+      background: #ffebee;
+      border-left: 5px solid #c62828;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      color: #7f0000;
+    }
+    .progress-banner {
+      background: #e3f2fd;
+      border-left: 5px solid #1565c0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      color: #0d47a1;
     }
     .timeline {
       display: flex;
@@ -221,14 +239,19 @@
       margin: 0 auto 8px;
       font-weight: bold;
     }
-    .step.completed .step-circle {
-      background: #4caf50;
+    .step.done .step-circle {
+      background: #2e7d32;
       color: white;
     }
-    .step.current .step-circle {
-      background: #0d47a1;
+    .step.active .step-circle {
+      background: #1565c0;
       color: white;
-      box-shadow: 0 0 0 4px rgba(13, 71, 161, 0.2);
+      box-shadow: 0 0 0 4px rgba(21, 101, 192, 0.2);
+    }
+    .step.declined .step-circle {
+      background: #c62828;
+      color: white;
+      box-shadow: 0 0 0 4px rgba(198, 40, 40, 0.2);
     }
     .step p {
       font-size: 13px;
@@ -242,7 +265,7 @@
     }
     .stat-box {
       flex: 1;
-      min-width: 120px;
+      min-width: 115px;
       background: #eef3fb;
       padding: 12px;
       border-radius: 8px;
@@ -257,19 +280,6 @@
       color: #555;
       margin-top: 4px;
     }
-    .filter-bar {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .filter-bar select {
-      width: auto;
-      margin-top: 0;
-      padding: 8px 12px;
-    }
     .complaint {
       border-left: 5px solid #0d47a1;
       padding: 15px;
@@ -279,9 +289,9 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
     }
     .complaint.pending { border-left-color: #ff9800; }
-    .complaint.overview { border-left-color: #2196f3; }
-    .complaint.done { border-left-color: #4caf50; }
-    .complaint.flagged { border-left-color: #e53935; background: #fff5f5; }
+    .complaint.in_progress { border-left-color: #1565c0; background: #f8fbff; }
+    .complaint.resolved { border-left-color: #2e7d32; background: #f6fbf7; }
+    .complaint.declined { border-left-color: #c62828; background: #fff5f5; }
     .complaint-header {
       display: flex;
       justify-content: space-between;
@@ -310,13 +320,13 @@
       margin-left: 4px;
     }
     .badge.pending { background: #ff9800; }
-    .badge.overview { background: #2196f3; }
-    .badge.done { background: #4caf50; }
-    .badge.flagged { background: #e53935; }
-    .badge.verified { background: #2e7d32; }
+    .badge.in_progress { background: #1565c0; }
+    .badge.resolved { background: #2e7d32; }
+    .badge.declined { background: #c62828; }
+    .badge.verified { background: #00695c; }
     .actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       margin-top: 12px;
       padding-top: 10px;
@@ -330,25 +340,50 @@
     }
     .actions input.note-input {
       flex: 1;
-      min-width: 180px;
+      min-width: 190px;
     }
-    .verify-btn {
-      background: #546e7a;
-    }
-    .verify-btn.is-verified {
-      background: #2e7d32;
-    }
-    .delete-btn {
-      background: #e53935;
+    .btn-progress {
+      background: #1565c0;
       color: white;
       border: none;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
+      font-weight: 600;
     }
-    .delete-btn:hover {
-      background: #b71c1c;
+    .btn-decline {
+      background: #c62828;
+      color: white;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-resolve {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .verify-btn.is-verified {
+      background: #00695c;
+    }
+    .delete-btn {
+      background: #424242;
+      color: white;
+      border: none;
+      padding: 7px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      margin-left: auto;
     }
     .empty-msg {
       text-align: center;
@@ -363,9 +398,8 @@
       font-weight: 600;
     }
     .info-text {
-      color: #2e7d32;
+      color: #0d47a1;
       font-size: 13px;
-      margin-top: 8px;
       font-weight: 600;
     }
     footer {
@@ -381,14 +415,14 @@
 
   <header>
     <h1>Citizen Complaint Portal</h1>
-    <p>Promoting Transparency, Justice &amp; Accountability</p>
+    <p>Submit, Track Live Progress (In Progress / Declined / Resolved), &amp; Admin Review</p>
   </header>
 
 
   <div class="quick-bar">
     <a href="#submitSection">1. Submit Complaint</a>
     <a href="#trackerSection">2. Live Progress Tracker</a>
-    <a href="#adminSection">3. Admin Fraud Check</a>
+    <a href="#adminSection">3. Admin Portal</a>
   </div>
 
 
@@ -397,7 +431,7 @@
 
     <!-- 1. SUBMIT COMPLAINT -->
     <section id="submitSection" class="card">
-      <h2>Submit a Verified Complaint</h2>
+      <h2>1. Submit a Verified Complaint</h2>
       <form id="complaintForm">
         <div class="grid-2">
           <div>
@@ -442,108 +476,93 @@
 
 
         <label for="details">Complaint Details</label>
-        <textarea id="details" rows="4" placeholder="Describe what happened, when it happened, and who was involved..." required></textarea>
+        <textarea id="details" rows="3" placeholder="Describe the issue clearly..." required></textarea>
 
 
         <div class="verification-box">
-          <h3>Anti-Fraud Verification</h3>
-          <label for="captchaInput" style="margin-top:0;">Solve this security check:</label>
+          <h3>Anti-Fraud Check</h3>
+          <label for="captchaInput" style="margin-top:0;">Solve to verify:</label>
           <div class="captcha-row">
             <span class="captcha-badge" id="captchaQuestion"></span>
-            <input type="number" id="captchaInput" placeholder="Answer" required style="margin-top:0; max-width: 140px;">
+            <input type="number" id="captchaInput" placeholder="Answer" required style="margin-top:0; max-width:140px;">
             <button type="button" class="secondary-btn" id="refreshCaptchaBtn">Refresh</button>
           </div>
-
-
           <label class="checkbox-label">
             <input type="checkbox" id="truthDeclaration" required>
-            <span>I declare that this complaint is truthful and understand fraudulent reports may be flagged or rejected.</span>
+            <span>I confirm this complaint is truthful and not fraudulent.</span>
           </label>
         </div>
 
 
         <p id="formError" class="error-text"></p>
-        <button type="submit" class="primary-btn">Submit &amp; Track Progress Below</button>
+        <button type="submit" class="primary-btn" style="width:100%;">Submit Complaint</button>
       </form>
     </section>
 
 
-    <!-- 2. LIVE PROGRESS TRACKER (SAME PAGE) -->
+    <!-- 2. LIVE PROGRESS TRACKER -->
     <section id="trackerSection" class="card">
-      <h2>Live Complaint Progress Tracker</h2>
+      <h2>2. Live Progress Tracker</h2>
       <div class="search-row">
-        <input type="text" id="trackInput" placeholder="Enter Complaint ID (e.g., CMP-123456)">
-        <button type="button" class="primary-btn" id="trackBtn">Check Progress</button>
+        <input type="text" id="trackInput" placeholder="Enter Complaint ID (e.g., CMP-100001)">
+        <select id="trackSelect" aria-label="Pick a complaint to track">
+          <option value="">-- Or pick a complaint --</option>
+        </select>
+        <button type="button" class="primary-btn" id="trackBtn">Track</button>
       </div>
-      <div id="progressDisplay">
-        <p class="empty-msg">Submit a complaint above or enter a Complaint ID to see its live progress here.</p>
-      </div>
+      <div id="progressDisplay"></div>
     </section>
 
 
-    <!-- 3. ADMIN PORTAL & FRAUD REVIEW (SAME PAGE) -->
+    <!-- 3. ADMIN PORTAL -->
     <section id="adminSection" class="card">
-      <h2>Admin Portal &amp; Anti-Fraud Review</h2>
+      <h2>3. Admin Portal (Verify, Mark In Progress, or Decline)</h2>
 
 
-      <div id="adminLoginBox" style="max-width: 440px;">
-        <p style="font-size:13px; color:#555; margin-bottom:8px;">
-          Login to inspect ID numbers, verify authenticity, flag fraud, and update citizen progress.
-        </p>
+      <div id="adminLoginBox" style="max-width:460px;">
         <form id="adminLoginForm">
           <label for="adminUser">Username</label>
           <input type="text" id="adminUser" placeholder="admin" required>
           <label for="adminPass">Password</label>
           <input type="password" id="adminPass" placeholder="admin123" required>
           <p id="loginError" class="error-text"></p>
-          <button type="submit" class="primary-btn">Unlock Admin Dashboard</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button type="submit" class="primary-btn" style="margin-top:0;">Login</button>
+            <button type="button" class="secondary-btn" id="demoUnlockBtn">Quick Demo Unlock</button>
+          </div>
         </form>
-        <p style="font-size:12px; color:#777; margin-top:10px;">Demo login: <strong>admin</strong> / <strong>admin123</strong></p>
+        <p style="font-size:12px; color:#666; margin-top:10px;">Credentials: <strong>admin</strong> / <strong>admin123</strong></p>
       </div>
 
 
       <div id="adminDashboard" style="display:none;">
         <div class="complaint-header">
-          <span class="info-text" id="adminFeedback">Admin session active.</span>
-          <button type="button" class="secondary-btn" id="adminLogoutBtn">Lock Admin View</button>
+          <span class="info-text" id="adminFeedback">Admin dashboard unlocked.</span>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="secondary-btn" id="resetDemoBtn">Reset Demo Data</button>
+            <button type="button" class="secondary-btn" id="adminLogoutBtn">Lock</button>
+          </div>
         </div>
 
 
         <div class="stats">
-          <div class="stat-box">
-            <h3 id="countTotal">0</h3>
-            <p>Total Reports</p>
-          </div>
-          <div class="stat-box">
-            <h3 id="countPending" style="color:#ff9800;">0</h3>
-            <p>Pending Review</p>
-          </div>
-          <div class="stat-box">
-            <h3 id="countOverview" style="color:#2196f3;">0</h3>
-            <p>In Overview</p>
-          </div>
-          <div class="stat-box">
-            <h3 id="countDone" style="color:#4caf50;">0</h3>
-            <p>Already Done</p>
-          </div>
-          <div class="stat-box">
-            <h3 id="countFlagged" style="color:#e53935;">0</h3>
-            <p>Flagged Fraud</p>
-          </div>
+          <div class="stat-box"><h3 id="countTotal">0</h3><p>Total</p></div>
+          <div class="stat-box"><h3 id="countPending" style="color:#ff9800;">0</h3><p>Pending</p></div>
+          <div class="stat-box"><h3 id="countProgress" style="color:#1565c0;">0</h3><p>In Progress</p></div>
+          <div class="stat-box"><h3 id="countResolved" style="color:#2e7d32;">0</h3><p>Resolved</p></div>
+          <div class="stat-box"><h3 id="countDeclined" style="color:#c62828;">0</h3><p>Declined</p></div>
         </div>
 
 
-        <div class="filter-bar">
-          <div style="display:flex; gap:10px; align-items:center;">
-            <label for="statusFilter" style="margin-top:0;">Filter:</label>
-            <select id="statusFilter">
-              <option value="all">All Complaints</option>
-              <option value="pending">Pending Review</option>
-              <option value="overview">In Overview</option>
-              <option value="done">Already Done</option>
-              <option value="flagged">Flagged Fraud</option>
-            </select>
-          </div>
+        <div class="search-row">
+          <label for="statusFilter" style="margin-top:0;">Filter:</label>
+          <select id="statusFilter" style="max-width:240px;">
+            <option value="all">All Complaints</option>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+            <option value="declined">Declined</option>
+          </select>
         </div>
 
 
@@ -562,17 +581,50 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "citizenComplaints";
+      const STORAGE_KEY = "citizenComplaints_v2";
       const statusLabels = {
         pending: "Pending Review",
-        overview: "In Overview / Investigating",
-        done: "Resolved / Done",
-        flagged: "Flagged (Suspected Fraud)"
+        in_progress: "In Progress",
+        resolved: "Resolved",
+        declined: "Declined"
       };
+
+
+      const seedComplaints = [
+        {
+          id: "CMP-100001",
+          name: "Aarav Sharma",
+          email: "aarav@example.com",
+          phone: "9841000001",
+          idNumber: "CTZ-441290",
+          category: "Public Service",
+          location: "Ward 4 Office",
+          details: "Citizenship renewal desk was closed during official hours without notice.",
+          date: "12/20/2026, 10:15:00 AM",
+          status: "in_progress",
+          adminNote: "Assigned to municipal inspector; field check scheduled.",
+          verified: true
+        },
+        {
+          id: "CMP-100002",
+          name: "Sita Thapa",
+          email: "sita@example.com",
+          phone: "9841000002",
+          idNumber: "CTZ-990011",
+          category: "Other",
+          location: "Unknown",
+          details: "Test spam submission with no evidence.",
+          date: "12/22/2026, 02:30:00 PM",
+          status: "declined",
+          adminNote: "Declined: duplicate/unverified test entry after ID check.",
+          verified: false
+        }
+      ];
 
 
       const form = document.getElementById("complaintForm");
       const trackInput = document.getElementById("trackInput");
+      const trackSelect = document.getElementById("trackSelect");
       const progressDisplay = document.getElementById("progressDisplay");
       const adminLoginBox = document.getElementById("adminLoginBox");
       const adminDashboard = document.getElementById("adminDashboard");
@@ -582,6 +634,7 @@
 
 
       let complaints = loadComplaints();
+      let activeTrackedId = complaints[0] ? complaints[0].id : "";
       let isAdminLoggedIn = false;
       let captchaAnswer = 0;
 
@@ -589,24 +642,10 @@
       function loadComplaints() {
         try {
           const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
-          if (!Array.isArray(raw)) return [];
-          return raw.map(c => ({
-            id: c.id || ("CMP-" + Math.floor(100000 + Math.random() * 900000)),
-            name: c.name || "",
-            email: c.email || "",
-            phone: c.phone || "N/A",
-            idNumber: c.idNumber || "N/A",
-            category: c.category || "Other",
-            location: c.location || "N/A",
-            details: c.details || "",
-            date: c.date || "",
-            status: statusLabels[c.status] ? c.status : "pending",
-            adminNote: c.adminNote || "Received and awaiting admin verification.",
-            verified: Boolean(c.verified)
-          }));
-        } catch (err) {
-          return [];
-        }
+          if (Array.isArray(raw) && raw.length > 0) return raw;
+        } catch (err) {}
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seedComplaints));
+        return seedComplaints.map(c => ({ ...c }));
       }
 
 
@@ -627,10 +666,10 @@
 
 
       function generateCaptcha() {
-        const a = Math.floor(Math.random() * 10) + 1;
-        const b = Math.floor(Math.random() * 10) + 1;
+        const a = Math.floor(Math.random() * 9) + 1;
+        const b = Math.floor(Math.random() * 9) + 1;
         captchaAnswer = a + b;
-        document.getElementById("captchaQuestion").textContent = ${a} + ${b} = ?;
+        document.getElementById("captchaQuestion").textContent = `${a} + ${b} = ?`;
         document.getElementById("captchaInput").value = "";
       }
 
@@ -640,43 +679,62 @@
       }
 
 
-      function renderProgress(item, justSubmitted) {
-        const isFlagged = item.status === "flagged";
-        const step1 = isFlagged ? "" : "completed";
-        const step2 = item.status === "overview" ? "current" : (item.status === "done" ? "completed" : "");
-        const step3 = item.status === "done" ? "completed" : "";
+      function syncTrackDropdown() {
+        const current = activeTrackedId;
+        trackSelect.innerHTML =
+          `<option value="">-- Or pick a complaint --</option>` +
+          complaints.map(c =>
+            `<option value="${escapeHTML(c.id)}" ${c.id === current ? "selected" : ""}>${escapeHTML(c.id)} — ${escapeHTML(statusLabels[c.status])}</option>`
+          ).join("");
+      }
 
 
-        const banner = justSubmitted
-          ? `<div class="success-banner">
-               <strong>Submitted!</strong> Your Tracking ID is <strong>${escapeHTML(item.id)}</strong>.
-             </div>`
-          : "";
+      function renderTracker(item, justSubmitted) {
+        if (!item) {
+          progressDisplay.innerHTML = `<p class="empty-msg">No complaint selected.</p>`;
+          return;
+        }
+        activeTrackedId = item.id;
+        trackInput.value = item.id;
+        syncTrackDropdown();
 
 
-        const timeline = isFlagged
-          ? `<div class="complaint flagged" style="margin-bottom:14px;">
-               <p><strong>Flagged:</strong> This report was marked for fraud or missing verification by an admin.</p>
-             </div>`
-          : `<div class="timeline">
-               <div class="step ${step1}">
-                 <div class="step-circle">1</div>
-                 <p>Pending Review</p>
-               </div>
-               <div class="step ${step2}">
-                 <div class="step-circle">2</div>
-                 <p>In Overview</p>
-               </div>
-               <div class="step ${step3}">
-                 <div class="step-circle">3</div>
-                 <p>Resolved / Done</p>
-               </div>
-             </div>`;
+        let banner = "";
+        if (justSubmitted) {
+          banner = `<div class="success-banner"><strong>Submitted!</strong> Tracking ID: <strong>${escapeHTML(item.id)}</strong>. Status starts as <strong>Pending Review</strong>.</div>`;
+        } else if (item.status === "declined") {
+          banner = `<div class="decline-banner"><strong>Status: DECLINED</strong> — This complaint was declined by the admin. See the reason below.</div>`;
+        } else if (item.status === "in_progress") {
+          banner = `<div class="progress-banner"><strong>Status: IN PROGRESS</strong> — Authorities are actively reviewing/investigating this complaint.</div>`;
+        } else if (item.status === "resolved") {
+          banner = `<div class="success-banner"><strong>Status: RESOLVED</strong> — Action on this complaint has been completed.</div>`;
+        }
+
+
+        const isDeclined = item.status === "declined";
+        const step1 = isDeclined ? "done" : "done";
+        const step2 = isDeclined
+          ? "declined"
+          : (item.status === "in_progress" ? "active" : (item.status === "resolved" ? "done" : ""));
+        const step3 = isDeclined ? "declined" : (item.status === "resolved" ? "done" : "");
 
 
         progressDisplay.innerHTML = `
           ${banner}
-          ${timeline}
+          <div class="timeline">
+            <div class="step ${step1}">
+              <div class="step-circle">1</div>
+              <p>Submitted</p>
+            </div>
+            <div class="step ${step2}">
+              <div class="step-circle">${isDeclined ? "✕" : "2"}</div>
+              <p>${isDeclined ? "Declined" : "In Progress"}</p>
+            </div>
+            <div class="step ${step3}">
+              <div class="step-circle">${isDeclined ? "—" : "3"}</div>
+              <p>${isDeclined ? "Closed" : "Resolved"}</p>
+            </div>
+          </div>
           <div class="complaint ${escapeHTML(item.status)}">
             <div class="complaint-header">
               <span class="id">${escapeHTML(item.id)}</span>
@@ -685,58 +743,39 @@
                 <span class="badge ${escapeHTML(item.status)}">${escapeHTML(statusLabels[item.status])}</span>
               </div>
             </div>
-            <p><strong>Category:</strong> ${escapeHTML(item.category)} | <strong>Location:</strong> ${escapeHTML(item.location)}</p>
+            <p><strong>Citizen:</strong> ${escapeHTML(item.name)} | <strong>Category:</strong> ${escapeHTML(item.category)} | <strong>Location:</strong> ${escapeHTML(item.location)}</p>
             <p><strong>Submitted:</strong> ${escapeHTML(item.date)}</p>
             <p><strong>Details:</strong> ${escapeHTML(item.details)}</p>
             <p style="margin-top:8px; padding-top:8px; border-top:1px solid #ddd;">
-              <strong>Admin Note:</strong> ${escapeHTML(item.adminNote || "No updates yet.")}
+              <strong>Admin Update / Reason:</strong> ${escapeHTML(item.adminNote || "No note yet.")}
             </p>
           </div>
         `;
       }
 
 
-      function trackByInput() {
-        const query = trackInput.value.trim().toUpperCase();
-        if (!query) {
-          progressDisplay.innerHTML = <p class="error-text" style="text-align:center;">Please enter a Complaint ID.</p>;
-          return;
-        }
-        const found = complaints.find(c => c.id.toUpperCase() === query);
-        if (!found) {
-          progressDisplay.innerHTML = <p class="error-text" style="text-align:center;">No complaint found for "${escapeHTML(query)}".</p>;
-          return;
-        }
-        renderProgress(found, false);
-      }
-
-
       function updateStats() {
         document.getElementById("countTotal").textContent = complaints.length;
         document.getElementById("countPending").textContent = complaints.filter(c => c.status === "pending").length;
-        document.getElementById("countOverview").textContent = complaints.filter(c => c.status === "overview").length;
-        document.getElementById("countDone").textContent = complaints.filter(c => c.status === "done").length;
-        document.getElementById("countFlagged").textContent = complaints.filter(c => c.status === "flagged").length;
+        document.getElementById("countProgress").textContent = complaints.filter(c => c.status === "in_progress").length;
+        document.getElementById("countResolved").textContent = complaints.filter(c => c.status === "resolved").length;
+        document.getElementById("countDeclined").textContent = complaints.filter(c => c.status === "declined").length;
       }
 
 
-      function renderComplaints() {
-        const filterValue = statusFilter.value;
-        const filtered = filterValue === "all"
-          ? complaints
-          : complaints.filter(c => c.status === filterValue);
-
-
+      function renderAdminList() {
         updateStats();
+        const filterVal = statusFilter.value;
+        const list = filterVal === "all" ? complaints : complaints.filter(c => c.status === filterVal);
 
 
-        if (filtered.length === 0) {
-          complaintList.innerHTML = <p class="empty-msg">No complaints match this filter.</p>;
+        if (list.length === 0) {
+          complaintList.innerHTML = `<p class="empty-msg">No complaints for this filter.</p>`;
           return;
         }
 
 
-        complaintList.innerHTML = filtered.map(item => `
+        complaintList.innerHTML = list.map(item => `
           <div class="complaint ${escapeHTML(item.status)}" data-id="${escapeHTML(item.id)}">
             <div class="complaint-header">
               <span class="id">${escapeHTML(item.id)}</span>
@@ -745,25 +784,20 @@
                 <span class="badge ${escapeHTML(item.status)}">${escapeHTML(statusLabels[item.status])}</span>
               </div>
             </div>
-            <p><strong>Name:</strong> ${escapeHTML(item.name)} | <strong>ID No.:</strong> ${escapeHTML(item.idNumber)}</p>
-            <p><strong>Phone:</strong> ${escapeHTML(item.phone)} | <strong>Email:</strong> ${escapeHTML(item.email)}</p>
+            <p><strong>Name:</strong> ${escapeHTML(item.name)} | <strong>ID No.:</strong> ${escapeHTML(item.idNumber)} | <strong>Phone:</strong> ${escapeHTML(item.phone)}</p>
             <p><strong>Category:</strong> ${escapeHTML(item.category)} | <strong>Location:</strong> ${escapeHTML(item.location)}</p>
-            <p><strong>Date:</strong> ${escapeHTML(item.date)}</p>
-            <p><strong>Description:</strong> ${escapeHTML(item.details)}</p>
+            <p><strong>Details:</strong> ${escapeHTML(item.details)}</p>
 
 
             <div class="actions">
-              <select class="status-select" aria-label="Update status">
-                <option value="pending" ${item.status === "pending" ? "selected" : ""}>Pending Review</option>
-                <option value="overview" ${item.status === "overview" ? "selected" : ""}>In Overview</option>
-                <option value="done" ${item.status === "done" ? "selected" : ""}>Already Done</option>
-                <option value="flagged" ${item.status === "flagged" ? "selected" : ""}>Flag as Fraud</option>
-              </select>
-              <input type="text" class="note-input" value="${escapeHTML(item.adminNote || "")}" placeholder="Update note for citizen...">
-              <button type="button" class="secondary-btn save-note-btn">Save Note</button>
+              <button type="button" class="btn-progress act-progress">In Progress</button>
+              <button type="button" class="btn-resolve act-resolve">Resolve</button>
+              <button type="button" class="btn-decline act-decline">Decline</button>
               <button type="button" class="secondary-btn verify-btn ${item.verified ? "is-verified" : ""}">
                 ${item.verified ? "Verified ✓" : "Verify ID"}
               </button>
+              <input type="text" class="note-input" value="${escapeHTML(item.adminNote || "")}" placeholder="Reason or progress note...">
+              <button type="button" class="secondary-btn save-note-btn">Save Note</button>
               <button type="button" class="delete-btn">Delete</button>
             </div>
           </div>
@@ -771,18 +805,44 @@
       }
 
 
-      document.getElementById("refreshCaptchaBtn").addEventListener("click", generateCaptcha);
+      function setComplaintStatus(id, newStatus, customNote) {
+        const target = complaints.find(c => c.id === id);
+        if (!target) return;
+        const noteInput = complaintList.querySelector(`.complaint[data-id="${id}"] .note-input`);
+        target.status = newStatus;
+        if (customNote) {
+          target.adminNote = customNote;
+        } else if (noteInput && noteInput.value.trim()) {
+          target.adminNote = noteInput.value.trim();
+        }
+        saveComplaints();
+        syncTrackDropdown();
+        if (isAdminLoggedIn) renderAdminList();
+        if (activeTrackedId === id) renderTracker(target, false);
+        adminFeedback.textContent = `${id} is now "${statusLabels[newStatus]}".`;
+      }
 
 
+      function unlockAdmin() {
+        isAdminLoggedIn = true;
+        adminLoginBox.style.display = "none";
+        adminDashboard.style.display = "block";
+        document.getElementById("loginError").textContent = "";
+        adminFeedback.textContent = "Admin dashboard unlocked.";
+        renderAdminList();
+      }
+
+
+      // Submit form
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        const errorEl = document.getElementById("formError");
-        errorEl.textContent = "";
+        const err = document.getElementById("formError");
+        err.textContent = "";
 
 
-        const userCaptcha = parseInt(document.getElementById("captchaInput").value, 10);
-        if (userCaptcha !== captchaAnswer) {
-          errorEl.textContent = "Incorrect security check answer.";
+        const ans = parseInt(document.getElementById("captchaInput").value, 10);
+        if (ans !== captchaAnswer) {
+          err.textContent = "Wrong security answer.";
           generateCaptcha();
           return;
         }
@@ -790,25 +850,17 @@
 
         const idNumber = document.getElementById("idNumber").value.trim();
         const details = document.getElementById("details").value.trim();
-
-
-        if (details.length < 15) {
-          errorEl.textContent = "Please write at least 15 characters in the complaint details.";
-          return;
-        }
-
-
-        const isDuplicate = complaints.some(c =>
+        const dup = complaints.some(c =>
           c.idNumber.toLowerCase() === idNumber.toLowerCase() &&
           c.details.toLowerCase() === details.toLowerCase()
         );
-        if (isDuplicate) {
-          errorEl.textContent = "Duplicate submission detected for this ID number and complaint.";
+        if (dup) {
+          err.textContent = "Duplicate complaint detected for this ID number.";
           return;
         }
 
 
-        const newComplaint = {
+        const created = {
           id: generateID(),
           name: document.getElementById("name").value.trim(),
           email: document.getElementById("email").value.trim(),
@@ -819,78 +871,84 @@
           details,
           date: new Date().toLocaleString(),
           status: "pending",
-          adminNote: "Received and awaiting admin verification.",
+          adminNote: "Waiting for admin verification.",
           verified: false
         };
 
 
-        complaints.unshift(newComplaint);
+        complaints.unshift(created);
         saveComplaints();
         form.reset();
         generateCaptcha();
-
-
-        trackInput.value = newComplaint.id;
-        renderProgress(newComplaint, true);
-        if (isAdminLoggedIn) renderComplaints();
+        renderTracker(created, true);
+        if (isAdminLoggedIn) renderAdminList();
         document.getElementById("trackerSection").scrollIntoView({ behavior: "smooth" });
       });
 
 
-      document.getElementById("trackBtn").addEventListener("click", trackByInput);
+      document.getElementById("refreshCaptchaBtn").addEventListener("click", generateCaptcha);
+
+
+      // Tracker search & dropdown
+      function runTrack() {
+        const q = trackInput.value.trim().toUpperCase();
+        const found = complaints.find(c => c.id.toUpperCase() === q);
+        if (!found) {
+          progressDisplay.innerHTML = `<p class="error-text" style="text-align:center;">No complaint found with ID "${escapeHTML(q)}".</p>`;
+          return;
+        }
+        renderTracker(found, false);
+      }
+
+
+      document.getElementById("trackBtn").addEventListener("click", runTrack);
       trackInput.addEventListener("keydown", e => {
         if (e.key === "Enter") {
           e.preventDefault();
-          trackByInput();
+          runTrack();
         }
+      });
+      trackSelect.addEventListener("change", () => {
+        if (!trackSelect.value) return;
+        const found = complaints.find(c => c.id === trackSelect.value);
+        if (found) renderTracker(found, false);
       });
 
 
+      // Admin login / demo unlock / reset / lock
       document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        const user = document.getElementById("adminUser").value.trim();
-        const pass = document.getElementById("adminPass").value;
-
-
-        if (user === "admin" && pass === "admin123") {
-          isAdminLoggedIn = true;
-          adminLoginBox.style.display = "none";
-          adminDashboard.style.display = "block";
-          document.getElementById("loginError").textContent = "";
-          adminFeedback.textContent = "Admin session active.";
-          renderComplaints();
+        const u = document.getElementById("adminUser").value.trim();
+        const p = document.getElementById("adminPass").value;
+        if (u === "admin" && p === "admin123") {
+          unlockAdmin();
         } else {
-          document.getElementById("loginError").textContent = "Invalid username or password.";
+          document.getElementById("loginError").textContent = "Invalid credentials (use admin / admin123).";
         }
       });
+
+
+      document.getElementById("demoUnlockBtn").addEventListener("click", unlockAdmin);
 
 
       document.getElementById("adminLogoutBtn").addEventListener("click", function () {
         isAdminLoggedIn = false;
         adminDashboard.style.display = "none";
         adminLoginBox.style.display = "block";
-        document.getElementById("adminLoginForm").reset();
       });
 
 
-      statusFilter.addEventListener("change", renderComplaints);
-
-
-      complaintList.addEventListener("change", function (e) {
-        if (!e.target.classList.contains("status-select")) return;
-        const card = e.target.closest(".complaint");
-        if (!card) return;
-        const target = complaints.find(c => c.id === card.dataset.id);
-        if (target) {
-          target.status = e.target.value;
-          saveComplaints();
-          renderComplaints();
-          if (trackInput.value.trim().toUpperCase() === target.id) {
-            renderProgress(target, false);
-          }
-          adminFeedback.textContent = Updated ${target.id} to "${statusLabels[target.status]}".;
-        }
+      document.getElementById("resetDemoBtn").addEventListener("click", function () {
+        complaints = seedComplaints.map(c => ({ ...c }));
+        saveComplaints();
+        activeTrackedId = complaints[0].id;
+        renderTracker(complaints[0], false);
+        renderAdminList();
+        adminFeedback.textContent = "Demo complaints restored.";
       });
+
+
+      statusFilter.addEventListener("change", renderAdminList);
 
 
       complaintList.addEventListener("click", function (e) {
@@ -901,42 +959,43 @@
         if (!target) return;
 
 
-        if (e.target.classList.contains("save-note-btn")) {
-          const noteInput = card.querySelector(".note-input");
-          target.adminNote = noteInput ? noteInput.value.trim() : "";
-          saveComplaints();
-          if (trackInput.value.trim().toUpperCase() === id) {
-            renderProgress(target, false);
-          }
-          adminFeedback.textContent = Saved admin note for ${id}.;
+        if (e.target.classList.contains("act-progress")) {
+          setComplaintStatus(id, "in_progress");
+        } else if (e.target.classList.contains("act-resolve")) {
+          setComplaintStatus(id, "resolved");
+        } else if (e.target.classList.contains("act-decline")) {
+          const noteVal = card.querySelector(".note-input").value.trim();
+          setComplaintStatus(id, "declined", noteVal || "Declined by administrator after review.");
         } else if (e.target.classList.contains("verify-btn")) {
           target.verified = !target.verified;
           saveComplaints();
-          renderComplaints();
-          if (trackInput.value.trim().toUpperCase() === id) {
-            renderProgress(target, false);
-          }
-          adminFeedback.textContent = ${id} marked as ${target.verified ? "ID Verified" : "Unverified"}.;
+          renderAdminList();
+          if (activeTrackedId === id) renderTracker(target, false);
+          adminFeedback.textContent = `${id} verification toggled.`;
+        } else if (e.target.classList.contains("save-note-btn")) {
+          target.adminNote = card.querySelector(".note-input").value.trim();
+          saveComplaints();
+          if (activeTrackedId === id) renderTracker(target, false);
+          adminFeedback.textContent = `Saved note for ${id}.`;
         } else if (e.target.classList.contains("delete-btn")) {
-          if (confirm("Delete complaint " + id + "?")) {
+          if (confirm("Delete " + id + "?")) {
             complaints = complaints.filter(c => c.id !== id);
             saveComplaints();
-            renderComplaints();
-            if (trackInput.value.trim().toUpperCase() === id) {
-              progressDisplay.innerHTML = <p class="empty-msg">Complaint ${escapeHTML(id)} was deleted.</p>;
+            syncTrackDropdown();
+            renderAdminList();
+            if (activeTrackedId === id) {
+              activeTrackedId = complaints[0] ? complaints[0].id : "";
+              renderTracker(complaints[0] || null, false);
             }
-            adminFeedback.textContent = Deleted ${id}.;
+            adminFeedback.textContent = `Deleted ${id}.`;
           }
         }
       });
 
 
       generateCaptcha();
-      updateStats();
-      if (complaints.length > 0) {
-        trackInput.value = complaints[0].id;
-        renderProgress(complaints[0], false);
-      }
+      syncTrackDropdown();
+      renderTracker(complaints[0] || null, false);
     })();
   </script>
 
